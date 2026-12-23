@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2f8">
+  <meta name="description" content="心绪：每日焦虑自评与自拍观察，记录保存在当前设备。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>心绪 · 每日记录</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand"><span class="brand-mark">心</span><span>心绪</span></div><button class="text-button" id="settingsButton">设置</button></header>
+    <section class="intro"><p class="eyebrow" id="todayLabel"></p><h1>今天的你，感觉如何？</h1><p class="muted">花一分钟记录此刻，不必追求准确答案。</p></section>
+    <section class="hero card"><div class="hero-orbit"></div><p class="eyebrow light">今日焦虑自评</p><div class="score-line"><strong id="scorePreview">—</strong><span>/ 10</span></div><p class="hero-note" id="heroNote">你的感受由你自己定义</p><button class="primary" id="startButton">开始今日记录</button></section>
+    <section class="section-heading"><h2>最近 7 天</h2><span class="muted">焦虑自评</span></section>
+    <section class="card chart-card"><div class="chart" id="chart" aria-label="最近七天焦虑自评分布"></div><p class="chart-note">分数是个人记录，不用于诊断。缺失日期不会推算。</p></section>
+    <section class="section-heading"><h2>自拍观察</h2><span class="tag">记录可见变化</span></section>
+    <section class="card signals"><div class="signal-row"><div><b>眼下暗沉</b><small>本人观察，0 表示没有，3 表示明显</small></div><span class="signal-icon">◒</span></div><div class="divider"></div><div class="signal-row"><div><b>眼下浮肿</b><small>本人观察，0 表示没有，3 表示明显</small></div><span class="signal-icon">◉</span></div><div class="divider"></div><div class="signal-row"><div><b>眼白发红</b><small>本人观察，0 表示没有，3 表示明显</small></div><span class="signal-icon">◌</span></div><p class="caution">照片外观受睡眠、光线、妆容和身体状况影响。它们不能单独判断焦虑。</p></section>
+    <nav class="tabs"><button class="tab active" id="homeTab">今日</button><button class="tab" id="historyTab">记录</button></nav>
+  </main>
+  <dialog id="checkinDialog"><form method="dialog" id="checkinForm"><div class="dialog-head"><div><p class="eyebrow">每日记录</p><h2>今天的状态</h2></div><button class="close" value="cancel" aria-label="关闭">×</button></div><label class="field-label" for="anxiety">此刻焦虑感（0–10）</label><div class="range-wrap"><input id="anxiety" type="range" min="0" max="10" value="4"><output id="anxietyOut">4</output></div><div class="range-ends"><span>平静</span><span>非常焦虑</span></div><label class="field-label">自拍（可选）</label><label class="photo-pick"><input id="photo" type="file" accept="image/*" capture="user"><span class="camera-icon">◎</span><span><b id="photoTitle">拍一张今日自拍</b><small id="photoSubtitle">照片只用于本次观察，不会保存或上传</small></span></label><img id="photoPreview" class="photo-preview" alt="本次自拍预览" hidden><div class="field-grid"><label><span class="field-label">眼下暗沉</span><select id="darkness"><option value="">未记录</option><option value="0">无明显</option><option value="1">轻微</option><option value="2">中等</option><option value="3">明显</option></select></label><label><span class="field-label">眼下浮肿</span><select id="puffiness"><option value="">未记录</option><option value="0">无明显</option><option value="1">轻微</option><option value="2">中等</option><option value="3">明显</option></select></label><label><span class="field-label">眼白发红</span><select id="redness"><option value="">未记录</option><option value="0">无明显</option><option value="1">轻微</option><option value="2">中等</option><option value="3">明显</option></select></label><label><span class="field-label">当下疲劳（可选）</span><select id="fatigue"><option value="">未记录</option><option value="0">0 / 10</option><option value="1">1 / 10</option><option value="2">2 / 10</option><option value="3">3 / 10</option><option value="4">4 / 10</option><option value="5">5 / 10</option><option value="6">6 / 10</option><option value="7">7 / 10</option><option value="8">8 / 10</option><option value="9">9 / 10</option><option value="10">10 / 10</option></select></label><label><span class="field-label">昨夜睡眠（小时）</span><input id="sleep" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="可留空"></label></div><p class="privacy-note">自拍在浏览器内预览；保存记录时只保留自评和观察选项，照片本身会丢弃。</p><button class="primary save-button" id="saveButton" value="save">保存今日记录</button></form></dialog>
+  <dialog id="historyDialog"><div class="dialog-head"><div><p class="eyebrow">本机记录</p><h2>最近状态</h2></div><button class="close" id="closeHistory" aria-label="关闭">×</button></div><div id="historyList" class="history-list"></div><div class="settings-actions"><button class="secondary" id="exportButton">导出记录</button><button class="danger" id="clearButton">删除全部记录</button></div></dialog>
+  <dialog id="settingsDialog"><div class="dialog-head"><div><p class="eyebrow">隐私与使用</p><h2>设置</h2></div><button class="close" id="closeSettings" aria-label="关闭">×</button></div><p class="setting-copy">记录只保存在这台设备当前浏览器的本地存储中。清除 Safari 网站数据或更换设备可能会删除记录。建议定期导出备份。</p><p class="setting-copy">本工具不是医疗器械，也不会从照片诊断焦虑。自拍仅帮助你按相近方式记录可见特征。</p><button class="secondary full" id="exportSettings">导出记录</button><button class="danger full" id="clearSettings">删除全部记录</button></dialog>
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
